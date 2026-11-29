@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Shut down gracefully on interrupt or termination, letting in-flight requests finish
+
 ## 1.1.0 - 2026-11-12
 
 ### Changed

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log/slog"
@@ -8,8 +9,10 @@ import (
 	"net/http/httputil"
 	"net/url"
 	"os"
-	"time"
+	"os/signal"
+	"syscall"
 
+	xhttp "chameth.com/x/http"
 	"github.com/csmith/envflag/v2"
 	"github.com/csmith/slogflags"
 )
@@ -62,13 +65,10 @@ func main() {
 
 	addr := fmt.Sprintf(":%d", *port)
 	slog.Info("Listening", "addr", addr)
-	server := &http.Server{
-		Addr:              addr,
-		Handler:           handler,
-		ReadHeaderTimeout: 10 * time.Second,
-		IdleTimeout:       120 * time.Second,
-	}
-	if err := server.ListenAndServe(); err != nil {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	if err := xhttp.ListenAndServe(ctx, &http.Server{Addr: addr, Handler: handler}); err != nil {
 		slog.Error("Server failed", "error", err)
 		os.Exit(1)
 	}
