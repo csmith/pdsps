@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 - 2026-12-11
 
 - Shut down gracefully on interrupt or termination, letting in-flight requests finish
+- Update to Go 1.27.5 (GO-2026-7051, CVE-2026-97044)
+- Dependency updates
 
 ## 1.1.0 - 2026-11-12
 
